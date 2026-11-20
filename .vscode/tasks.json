@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Serve NBA dashboard (localhost:8001)",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "http.server", "8001"],
+      "windows": { "command": "C:\\xampp\\php\\php.exe", "args": ["-S", "localhost:8001"] },
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}

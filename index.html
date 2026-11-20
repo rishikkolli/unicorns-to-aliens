@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How NBA players changed from 1980 to 2019: where they come from, positions, size, age and roster makeup.">
+    <title>From Unicorns to Aliens · NBA Player Evolution 1980–2019</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23eb6834'/><path d='M2 16h28M16 2v28M6 6c6 5 6 15 0 20M26 6c-6 5-6 15 0 20' stroke='%231a1a19' stroke-width='1.6' fill='none'/></svg>">
+    <link rel="stylesheet" href="assets/style.css">
+    <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+    <script src="assets/d3.min.js" defer></script>
+    <script src="assets/app.js" defer></script>
+</head>
+<body>
+<header class="hero">
+    <div class="wrap">
+        <p class="eyebrow">CSE 494 · Data Visualization · Arizona State University</p>
+        <h1>From Unicorns to Aliens</h1>
+        <p class="lede">The evolution of NBA players over four decades, 1980–2019.</p>
+        <blockquote>“Everybody’s been a unicorn over the last few years, but he’s more like an alien. No one has ever seen anyone as tall but as fluid and graceful on the floor as he is… He’s for sure a generational talent.”</blockquote>
+        <p class="intro">Athletes are often said to get “bigger, faster and stronger” every year. Is that really what’s behind the shifts the NBA has seen? Pick a decade and follow the story.</p>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme"></button>
+</header>
+
+<nav class="controls" aria-label="Choose a decade">
+    <div class="wrap controls-inner">
+        <span class="controls-label" id="decade-label">Decade</span>
+        <div class="segmented" id="decade-picker" role="radiogroup" aria-labelledby="decade-label"></div>
+        <span class="controls-note muted" id="data-note"></span>
+    </div>
+</nav>
+
+<main class="wrap">
+    <div class="alert" id="alert" role="alert" hidden></div>
+
+    <section class="kpis" id="kpis" aria-label="Decade summary" aria-live="polite"></section>
+
+    <section class="card" id="talent">
+        <div class="card-head">
+            <div>
+                <p class="step">01</p>
+                <h2>Where is the NBA sourcing its talent?</h2>
+                <p class="muted">In the past, the “blue-bloods” ran the league: Duke, UNC and UCLA churned out the most NBA-ready talent. Over time that dominance lost its bite, as players from smaller schools and other countries (Davidson’s Stephen Curry, Slovenia’s Luka Dončić) changed the game.</p>
+            </div>
+            <div class="chips" id="talent-pos" role="radiogroup" aria-label="Filter by position"></div>
+        </div>
+        <div class="chart" data-chart="talent"></div>
+        <p class="caption">Unique players who appeared in the selected decade, by college. Players from outside the US are grouped as International.</p>
+    </section>
+
+    <section class="card" id="positions">
+        <div class="card-head">
+            <div>
+                <p class="step">02</p>
+                <h2>How has this impacted the league?</h2>
+                <p class="muted">Despite the shift in where talent comes from, the mix of positions has barely moved. Players approach the game differently, but at a glance the league still looks the same.</p>
+            </div>
+        </div>
+        <div class="legend" data-legend="positions"></div>
+        <div class="chart" data-chart="positions"></div>
+        <p class="caption">Share of player-seasons at each primary position, by decade.</p>
+    </section>
+
+    <section class="card" id="size">
+        <div class="card-head">
+            <div>
+                <p class="step">03</p>
+                <h2>Are today’s athletes really “bigger, faster, stronger”?</h2>
+                <p class="muted">Better training and recovery should push players to new physical limits, yet the numbers show very little change. Each position has grown only slightly, far less than you might expect.</p>
+            </div>
+            <div class="chips" id="size-metric" role="radiogroup" aria-label="Metric"></div>
+        </div>
+        <div class="chart" data-chart="heatmap"></div>
+        <p class="caption">Average by primary position and decade. Stronger color means a larger value. Rows with ambiguous bios are excluded.</p>
+    </section>
+
+    <section class="card" id="age">
+        <div class="card-head">
+            <div>
+                <p class="step">04</p>
+                <h2>Is the league getting younger?</h2>
+                <p class="muted">Median player age each season. The shaded band covers the middle 50% of players.</p>
+            </div>
+        </div>
+        <div class="chart" data-chart="age"></div>
+    </section>
+
+    <section class="card" id="roster">
+        <div class="card-head">
+            <div>
+                <p class="step">05</p>
+                <h2>Inside a roster</h2>
+                <p class="muted">Every player-season for one franchise in the selected decade: weight against height, sized by points per game.</p>
+            </div>
+            <label class="select">Team
+                <select id="team-select"></select>
+            </label>
+        </div>
+        <div class="legend" data-legend="roster"></div>
+        <div class="chart" data-chart="roster"></div>
+    </section>
+
+    <section class="card" id="trends">
+        <div class="card-head">
+            <div>
+                <p class="step">06</p>
+                <h2>Four decades at a glance</h2>
+                <p class="muted">League-wide averages for each season (players with 20+ games). The selected decade is shaded.</p>
+            </div>
+        </div>
+        <div class="multiples" data-chart="trends"></div>
+    </section>
+</main>
+
+<footer class="wrap footer muted">
+    Team project by Aryan, Ganon, Kartik &amp; Rishik for CSE 494 (Fall 2022), rebuilt in 2026 · Data: Basketball-Reference season stats joined with player bios.
+</footer>
+
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+</body>
+</html>
